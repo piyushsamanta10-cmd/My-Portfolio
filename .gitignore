@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs & TypeScript incremental cache
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Logs & caches
+logs/
+*.log
+npm-debug.log*
+.vite/
+
+# Environment & local config
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel
+
+# OS files
+.DS_Store
+Thumbs.db
