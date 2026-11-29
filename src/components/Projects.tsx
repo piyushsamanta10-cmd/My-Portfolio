@@ -20,11 +20,10 @@ const ProjectPreview: React.FC<ProjectPreviewProps> = ({ project }) => {
 
   return (
     <div
-      className={`relative aspect-[16/9] w-full overflow-hidden rounded-2xl border bg-[#070B09]/80 transition-colors duration-300 ${
-        project.screenshotUrl
+      className={`relative aspect-[16/9] w-full overflow-hidden rounded-2xl border bg-[#070B09]/80 transition-colors duration-300 ${project.screenshotUrl
           ? 'border-white/10 group-hover:border-[#10B981]/40'
           : 'border-dashed border-[#10B981]/25 group-hover:border-[#34D399]/50'
-      }`}
+        }`}
     >
       {project.screenshotUrl ? (
         <>
@@ -32,7 +31,10 @@ const ProjectPreview: React.FC<ProjectPreviewProps> = ({ project }) => {
             src={project.screenshotUrl}
             alt={project.screenshotAlt || `${project.title} screenshot`}
             loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${project.screenshotFit === 'contain'
+                ? 'object-contain p-2'
+                : 'object-cover object-top'
+              }`}
           />
           <div
             aria-hidden="true"
@@ -145,12 +147,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           prefersReducedMotion
             ? undefined
             : {
-                transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-                transition:
-                  tilt.rotateX === 0 && tilt.rotateY === 0
-                    ? 'transform 400ms cubic-bezier(0.22, 1, 0.36, 1)'
-                    : 'transform 80ms linear',
-              }
+              transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
+              transition:
+                tilt.rotateX === 0 && tilt.rotateY === 0
+                  ? 'transform 400ms cubic-bezier(0.22, 1, 0.36, 1)'
+                  : 'transform 80ms linear',
+            }
         }
         className="glass-card h-full rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1"
       >

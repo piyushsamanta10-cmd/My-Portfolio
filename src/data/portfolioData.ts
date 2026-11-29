@@ -33,6 +33,7 @@ export interface ProjectItem {
   liveUrl?: string;
   screenshotUrl?: string;
   screenshotAlt?: string;
+  screenshotFit?: 'cover' | 'contain';
   placeholderCategories?: string[];
 }
 
@@ -207,8 +208,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     techStack: ['HTML'],
     githubUrl: 'https://github.com/piyushsamanta10-cmd/Mini-Project-1',
-    screenshotAlt: 'Mini Project 1 — DF YouTube technology-themed preview placeholder',
-    placeholderCategories: ['Music', 'Cars', 'News', 'Coding'],
+    screenshotUrl: '/projects/mini-project-1.png',
+    screenshotAlt: 'Mini Project 1 — DF YouTube static HTML homepage showing Music, Cars, News, and Coding categories',
+    screenshotFit: 'contain',
   },
   {
     id: 'data-bridge',
