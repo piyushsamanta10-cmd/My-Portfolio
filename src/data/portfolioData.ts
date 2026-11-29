@@ -27,13 +27,13 @@ export interface ProjectItem {
   title: string;
   statusLabel: string;
   description: string;
+  highlights: string[];
   techStack: string[];
   githubUrl: string;
   liveUrl?: string;
   screenshotUrl?: string;
   screenshotAlt?: string;
-  featured?: boolean;
-  isPlaceholder: boolean;
+  placeholderCategories?: string[];
 }
 
 export interface CredentialCategory {
@@ -172,66 +172,86 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 /**
  * Selected Projects — Centralized Project Data
- * GitHub repository URLs are connected below.
- * Supply screenshotUrl, description, techStack, and optional liveUrl here as project details are finalized.
+ * Verified project summaries, stack tags, screenshots, and connected GitHub repositories.
  */
 export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'flight-management-system',
     index: '01',
     title: 'Flight Management System',
-    statusLabel: 'Details Pending',
+    statusLabel: 'CLI · MySQL',
     description:
-      '[Editable Placeholder] Project overview, problem statement, and key features for Flight Management System have not been supplied yet. Update src/data/portfolioData.ts when ready.',
-    techStack: ['Stack TBD'],
+      'Menu-driven Python CLI connected to a MySQL database via mysql.connector for browsing flights and food details, entering and booking tickets, managing customer records, and operating admin data-management menus.',
+    highlights: [
+      'View flights and onboard food details',
+      'Ticket entry, booking, and customer records',
+      'Admin data-management menus via MySQL',
+    ],
+    techStack: ['Python', 'MySQL', 'mysql.connector'],
     githubUrl: 'https://github.com/piyushsamanta10-cmd/FLight-Management-System',
-    liveUrl: '',
-    screenshotUrl: '',
-    screenshotAlt: 'Flight Management System project preview',
-    featured: true,
-    isPlaceholder: true,
+    screenshotUrl: '/projects/flight-management-system.png',
+    screenshotAlt:
+      'Flight Management System terminal execution showing Python CLI and MySQL database output',
   },
   {
     id: 'mini-project-1',
     index: '02',
-    title: 'Mini Project 1',
-    statusLabel: 'Details Pending',
+    title: 'Mini Project 1 — DF YouTube',
+    statusLabel: 'Static HTML',
     description:
-      '[Editable Placeholder] Project summary, architecture notes, and outcomes for Mini Project 1 will be added here once details are provided.',
-    techStack: ['Stack TBD'],
+      'Static category-based homepage built with HTML featuring embedded YouTube videos organized across music, cars, news, and coding for distraction-free browsing.',
+    highlights: [
+      'Static category-based homepage layout',
+      'Embedded YouTube videos by topic',
+      'Covers music, cars, news, and coding',
+    ],
+    techStack: ['HTML'],
     githubUrl: 'https://github.com/piyushsamanta10-cmd/Mini-Project-1',
-    liveUrl: '',
-    screenshotUrl: '',
-    screenshotAlt: 'Mini Project 1 project preview',
-    isPlaceholder: true,
+    screenshotAlt: 'Mini Project 1 — DF YouTube technology-themed preview placeholder',
+    placeholderCategories: ['Music', 'Cars', 'News', 'Coding'],
   },
   {
     id: 'data-bridge',
     index: '03',
     title: 'Data Bridge',
-    statusLabel: 'Details Pending',
+    statusLabel: 'In-Memory Store',
     description:
-      '[Editable Placeholder] Project overview, workflow design, and implementation details for Data Bridge are awaiting input.',
-    techStack: ['Stack TBD'],
+      'Data processing and analytics workspace supporting CSV/XLSX uploads, parsing and normalization, duplicate and inconsistency detection, record traceability, metrics visualization, exports, and PDF audit reports using an in-memory store.',
+    highlights: [
+      'CSV/XLSX ingestion, parsing, and normalization',
+      'Duplicate/inconsistency detection and traceability',
+      'Recharts metrics, exports, and PDFKit audit reports (in-memory store)',
+    ],
+    techStack: [
+      'React',
+      'Vite',
+      'Recharts',
+      'Node.js',
+      'Express',
+      'Multer',
+      'SheetJS',
+      'PDFKit',
+    ],
     githubUrl: 'https://github.com/piyushsamanta10-cmd/data-bridge',
-    liveUrl: '',
-    screenshotUrl: '',
-    screenshotAlt: 'Data Bridge project preview',
-    isPlaceholder: true,
+    screenshotUrl: '/projects/data-bridge.png',
+    screenshotAlt: 'Data Bridge interface showing CSV and Excel file ingestion',
   },
   {
     id: 'serve-smart',
     index: '04',
-    title: 'Serve Smart',
-    statusLabel: 'Details Pending',
+    title: 'ServeSmart',
+    statusLabel: 'In-Memory Store',
     description:
-      '[Editable Placeholder] Project scope, core capabilities, and technical highlights for Serve Smart can be filled in once finalized.',
-    techStack: ['Stack TBD'],
+      'Campus maintenance request portal featuring seeded role-based demo accounts, technician ticket queues and filters, status update actions, and admin ticket assignment and reassignment backed by an in-memory store.',
+    highlights: [
+      'Campus maintenance requests with seeded role-based demo accounts',
+      'Technician ticket queues, filters, and status actions',
+      'Admin assignment and reassignment (in-memory store)',
+    ],
+    techStack: ['Next.js 14', 'React 18', 'CSS'],
     githubUrl: 'https://github.com/piyushsamanta10-cmd/Serve-Smart',
-    liveUrl: '',
-    screenshotUrl: '',
-    screenshotAlt: 'Serve Smart project preview',
-    isPlaceholder: true,
+    screenshotUrl: '/projects/serve-smart.png',
+    screenshotAlt: 'ServeSmart dashboard showing role-based campus service demo accounts',
   },
 ];
 
