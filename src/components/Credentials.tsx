@@ -39,9 +39,8 @@ export const Credentials: React.FC = () => {
           >
             <span>{isExpanded ? 'Collapse Archive' : 'Explore Archive'}</span>
             <ChevronDown
-              className={`w-4 h-4 text-[#10B981] transition-transform duration-300 ${
-                isExpanded ? 'rotate-180' : ''
-              }`}
+              className={`w-4 h-4 text-[#10B981] transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''
+                }`}
               aria-hidden="true"
             />
           </button>
@@ -60,9 +59,8 @@ export const Credentials: React.FC = () => {
                   setActiveTab(category.id);
                   setIsExpanded(true);
                 }}
-                className={`focus-ring glass-card rounded-2xl p-4 sm:p-5 text-left transition-all ${
-                  isSelected ? 'border-[#10B981]/50 bg-[#10B981]/[0.08]' : ''
-                }`}
+                className={`focus-ring glass-card rounded-2xl p-4 sm:p-5 text-left transition-all ${isSelected ? 'border-[#10B981]/50 bg-[#10B981]/[0.08]' : ''
+                  }`}
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-9 h-9 rounded-xl bg-[#10B981]/12 border border-[#10B981]/25 flex items-center justify-center text-[#34D399]">
@@ -107,11 +105,10 @@ export const Credentials: React.FC = () => {
                         role="tab"
                         aria-selected={selected}
                         onClick={() => setActiveTab(cat.id)}
-                        className={`focus-ring px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors ${
-                          selected
+                        className={`focus-ring px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors ${selected
                             ? 'bg-[#10B981]/20 text-[#34D399] border border-[#10B981]/35'
                             : 'bg-white/[0.03] text-[#94A39A] hover:text-[#F0FDF4] border border-white/10'
-                        }`}
+                          }`}
                       >
                         {cat.title}
                       </button>
@@ -128,9 +125,9 @@ export const Credentials: React.FC = () => {
                         'aria-hidden': true,
                       })}
                     </div>
-                    <h4 className="font-display text-lg font-semibold text-[#F0FDF4]">
+                    <h3 className="font-display text-lg font-semibold text-[#F0FDF4]">
                       {activeCategory.title} — Ready for Updates
-                    </h4>
+                    </h3>
                     <p className="mt-2 text-sm text-[#94A39A] max-w-lg mx-auto leading-relaxed">
                       {activeCategory.description}
                     </p>
