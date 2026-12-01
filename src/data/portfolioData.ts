@@ -37,16 +37,22 @@ export interface ProjectItem {
   placeholderCategories?: string[];
 }
 
-export interface CredentialCategory {
-  id: 'certifications' | 'courses' | 'hackathons' | 'achievements';
+export interface CertificationItem {
+  id: string;
   title: string;
-  description: string;
-  items: Array<{
-    title: string;
-    issuer: string;
-    date: string;
-    credentialUrl?: string;
-  }>;
+  issuer: string;
+  issueDate?: string;
+  category?: string;
+  credentialCode?: string;
+  summary: string;
+  assetType: 'image' | 'pdf';
+  assetUrl: string;
+  thumbnailUrl: string;
+  thumbnailWidth: number;
+  thumbnailHeight: number;
+  imageAlt: string;
+  pageCount?: number;
+  sourceUrl: string;
 }
 
 export const SITE_CONFIG = {
@@ -271,32 +277,79 @@ export const EDUCATION_DATA = [
 ];
 
 /**
- * Certifications & Achievements — Expandable & ready for future entries.
- * Intentionally empty until verified credentials are supplied.
+ * Certifications & Achievements — Verified credentials ordered by descending issue date,
+ * with undated credentials placed last.
  */
-export const CREDENTIAL_CATEGORIES: CredentialCategory[] = [
+export const CERTIFICATIONS_DATA: CertificationItem[] = [
   {
-    id: 'certifications',
-    title: 'Certifications',
-    description: 'Verified technical certifications and credentials will be listed here as they are completed.',
-    items: [],
+    id: 'ignithon-2-0',
+    title: 'Certificate of Participation — IGNITHON 2.0',
+    issuer: 'K-1000 · KIIT Deemed University',
+    issueDate: '26 September 2026',
+    category: 'Participation',
+    summary:
+      'Participated in a 12-hour offline hackathon focused on collaborative, time-bound problem solving.',
+    assetType: 'pdf',
+    assetUrl: '/certificates/ignithon-2.0-certificate.pdf',
+    thumbnailUrl: '/certificates/ignithon-2.0-preview.png',
+    thumbnailWidth: 2339,
+    thumbnailHeight: 1653,
+    imageAlt:
+      'Certificate of Participation for IGNITHON 2.0 hackathon issued by K-1000, KIIT Deemed University to Piyush Samanta on 26 September 2026',
+    pageCount: 1,
+    sourceUrl:
+      'https://www.linkedin.com/feed/update/urn:li:activity:7514349029267517440/',
   },
   {
-    id: 'courses',
-    title: 'Courses',
-    description: 'Specialized coursework and developer bootcamps will appear here once added.',
-    items: [],
+    id: 'deloitte-cyber-job-simulation',
+    title: 'Cyber Job Simulation',
+    issuer: 'Forage for Deloitte',
+    issueDate: '27 May 2026',
+    category: 'Certificate of Completion',
+    summary:
+      'Completed practical cyber security tasks in Deloitte’s job simulation, including analysis and risk assessment.',
+    assetType: 'image',
+    assetUrl: '/certificates/deloitte-cyber-job-simulation.jpg',
+    thumbnailUrl: '/certificates/deloitte-cyber-job-simulation.jpg',
+    thumbnailWidth: 1028,
+    thumbnailHeight: 742,
+    imageAlt:
+      'Certificate of Completion for Deloitte Cyber Job Simulation issued by Forage to Piyush Samanta on May 27, 2026',
+    sourceUrl:
+      'https://www.linkedin.com/feed/update/urn:li:activity:7465582228333355009/',
   },
   {
-    id: 'hackathons',
-    title: 'Hackathons',
-    description: 'Hackathon participation, prototypes, and team builds will be documented here.',
-    items: [],
+    id: 'introduction-to-generative-ai-studio',
+    title: 'Introduction to Generative AI Studio',
+    issuer: 'Simplilearn SkillUp · powered by Google Cloud',
+    issueDate: '26 May 2026',
+    credentialCode: '10272448',
+    summary:
+      'Completed an online introduction to using generative AI tools to build and deploy innovative solutions.',
+    assetType: 'image',
+    assetUrl: '/certificates/introduction-to-generative-ai-studio.jpg',
+    thumbnailUrl: '/certificates/introduction-to-generative-ai-studio.jpg',
+    thumbnailWidth: 1286,
+    thumbnailHeight: 909,
+    imageAlt:
+      'Simplilearn SkillUp declaration of completion for Introduction to Generative AI Studio powered by Google Cloud, certificate code 10272448',
+    sourceUrl:
+      'https://www.linkedin.com/feed/update/urn:li:activity:7465040073357529089/',
   },
   {
-    id: 'achievements',
-    title: 'Technical Achievements',
-    description: 'Notable technical milestones and coding achievements will be added here over time.',
-    items: [],
+    id: 'ai-skills-passport',
+    title: 'AI Skills Passport',
+    issuer: 'EY and Microsoft',
+    summary:
+      'Completed the general and employability sections, including at least one pathway in Sustainability, Business & Entrepreneurship, or Technology.',
+    assetType: 'image',
+    assetUrl: '/certificates/ai-skills-passport.jpg',
+    thumbnailUrl: '/certificates/ai-skills-passport.jpg',
+    thumbnailWidth: 1286,
+    thumbnailHeight: 909,
+    imageAlt:
+      'Certificate of Completion for AI Skills Passport offered by EY and Microsoft issued to Piyush Samanta',
+    sourceUrl:
+      'https://www.linkedin.com/feed/update/urn:li:activity:7465980519587971072/',
   },
 ];
