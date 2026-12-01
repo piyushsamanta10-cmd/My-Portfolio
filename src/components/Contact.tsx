@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Download, FileText, Github, Info, Linkedin, Mail, Send } from 'lucide-react';
 import { SITE_CONFIG } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
@@ -49,7 +49,7 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 scroll-mt-20">
+    <section id="contact" className="below-fold-section relative py-24 sm:py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="06 / Contact"
@@ -57,7 +57,7 @@ export const Contact: React.FC = () => {
           subtitle="Open to connecting with fellow developers, learners, and collaborators. Reach out directly via email or social platforms."
         />
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-70px' }}
@@ -288,7 +288,7 @@ export const Contact: React.FC = () => {
               </form>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

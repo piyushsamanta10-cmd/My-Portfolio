@@ -1,12 +1,12 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Calendar, GraduationCap, MapPin } from 'lucide-react';
 import { EDUCATION_DATA } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 
 export const Education: React.FC = () => {
   return (
-    <section id="education" className="relative py-24 sm:py-32 scroll-mt-20">
+    <section id="education" className="below-fold-section relative py-24 sm:py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="04 / Academic Path"
@@ -23,7 +23,7 @@ export const Education: React.FC = () => {
 
           <div className="space-y-8">
             {EDUCATION_DATA.map((edu, index) => (
-              <motion.div
+              <m.div
                 key={edu.id}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -80,7 +80,7 @@ export const Education: React.FC = () => {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>

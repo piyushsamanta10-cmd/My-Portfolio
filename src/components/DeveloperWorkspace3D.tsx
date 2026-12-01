@@ -1,6 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
-import gsap from 'gsap';
 import { Terminal, Code2, Cpu, Database } from 'lucide-react';
 import { TechIcon } from './TechIcons';
 
@@ -152,58 +150,72 @@ const CODE_TABS: Record<
 
 export const DeveloperWorkspace3D: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabKey>('js');
-  const prefersReducedMotion = useReducedMotion();
+  const [isPaused, setIsPaused] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const floatCardRef = useRef<HTMLDivElement>(null);
-  const floatTerminalRef = useRef<HTMLDivElement>(null);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 20 });
-  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 20 });
-
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const rafRef = useRef<number>(0);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
-    const ctx = gsap.context(() => {
-      if (floatCardRef.current) {
-        gsap.to(floatCardRef.current, {
-          y: -8,
-          duration: 3.2,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }
-      if (floatTerminalRef.current) {
-        gsap.to(floatTerminalRef.current, {
-          y: 7,
-          duration: 3.6,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }
-    }, wrapperRef);
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
 
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsPaused(!entry?.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(wrapper);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        setIsPaused(true);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibility);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handleMouseEnter = () => {
+    if (!wrapperRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    rectRef.current = wrapperRef.current.getBoundingClientRect();
+  };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || !wrapperRef.current) return;
-    const rect = wrapperRef.current.getBoundingClientRect();
+    const stage = stageRef.current;
+    const rect = rectRef.current;
+    if (!stage || !rect) return;
+
     const normX = (e.clientX - rect.left) / rect.width - 0.5;
     const normY = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(normX);
-    mouseY.set(normY);
+    const rotY = (normX * 14).toFixed(2);
+    const rotX = (-normY * 11).toFixed(2);
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      stage.style.transition = 'transform 120ms ease-out';
+      stage.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    });
   };
 
   const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
+    rectRef.current = null;
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
+    if (stageRef.current) {
+      stageRef.current.style.transition = 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1)';
+      stageRef.current.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    }
   };
 
   const currentTab = CODE_TABS[activeTab];
@@ -211,28 +223,24 @@ export const DeveloperWorkspace3D: React.FC = () => {
   return (
     <div
       ref={wrapperRef}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full max-w-[560px] mx-auto lg:ml-auto lg:mr-0 py-4 sm:py-8"
+      className={`relative w-full max-w-[560px] mx-auto lg:ml-auto lg:mr-0 py-4 sm:py-8 ${
+        isPaused ? 'animation-paused' : ''
+      }`}
       style={{ perspective: '1200px' }}
     >
       {/* Ambient Emerald Halo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.22)_0%,rgba(16,185,129,0.06)_45%,transparent_72%)] blur-2xl"
+        className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.20)_0%,rgba(16,185,129,0.05)_48%,transparent_72%)]"
       />
 
       {/* 3D Interactive Stage */}
-      <motion.div
-        style={
-          prefersReducedMotion
-            ? undefined
-            : {
-              rotateX,
-              rotateY,
-              transformStyle: 'preserve-3d',
-            }
-        }
+      <div
+        ref={stageRef}
+        style={{ transformStyle: 'preserve-3d' }}
         className="relative"
       >
         {/* Floating Language Badges (Desktop / Tablet 3D Layer) */}
@@ -246,8 +254,7 @@ export const DeveloperWorkspace3D: React.FC = () => {
         </div>
 
         <div
-          ref={floatCardRef}
-          className="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-xl glass-panel border border-white/15 absolute -top-4 right-4 z-20"
+          className="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-xl glass-panel border border-white/15 absolute -top-4 right-4 z-20 animate-float-up"
           style={{ transform: 'translateZ(56px)' }}
         >
           <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse" />
@@ -280,10 +287,11 @@ export const DeveloperWorkspace3D: React.FC = () => {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveTab(key)}
-                    className={`focus-ring px-2.5 py-1 rounded-lg font-mono text-[11px] transition-all ${isSelected
+                    className={`focus-ring px-2.5 py-1 rounded-lg font-mono text-[11px] transition-all ${
+                      isSelected
                         ? 'bg-[#10B981]/20 text-[#34D399] border border-[#10B981]/35'
                         : 'text-[#94A39A] hover:text-[#F0FDF4] hover:bg-white/[0.04] border border-transparent'
-                      }`}
+                    }`}
                   >
                     {CODE_TABS[key].filename}
                   </button>
@@ -329,8 +337,7 @@ export const DeveloperWorkspace3D: React.FC = () => {
 
         {/* Floating Terminal Card */}
         <div
-          ref={floatTerminalRef}
-          className="mt-3 sm:mt-0 sm:w-[78%] sm:ml-auto sm:-mt-5 relative z-20 glass-panel rounded-xl border border-[#10B981]/30 p-3.5 sm:p-4 shadow-[0_20px_45px_-16px_rgba(0,0,0,0.85),0_8px_28px_-10px_rgba(16,185,129,0.28)]"
+          className="mt-3 sm:mt-0 sm:w-[78%] sm:ml-auto sm:-mt-5 relative z-20 glass-panel rounded-xl border border-[#10B981]/30 p-3.5 sm:p-4 shadow-[0_20px_45px_-16px_rgba(0,0,0,0.85),0_8px_28px_-10px_rgba(16,185,129,0.28)] sm:animate-float-down"
           style={{ transform: 'translateZ(42px)' }}
         >
           <div className="flex items-center justify-between mb-2">
@@ -368,7 +375,7 @@ export const DeveloperWorkspace3D: React.FC = () => {
           <TechIcon iconKey="mongodb" className="w-4 h-4" />
           <TechIcon iconKey="mysql" className="w-4 h-4" />
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

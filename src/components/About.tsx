@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Braces, Compass, Layers, TerminalSquare } from 'lucide-react';
 import { ABOUT_CONTENT } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
@@ -29,14 +29,14 @@ const HIGHLIGHTS = [
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="relative py-24 sm:py-32 scroll-mt-20">
+    <section id="about" className="below-fold-section relative py-24 sm:py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="01 / About"
           title={ABOUT_CONTENT.heading}
         />
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -143,7 +143,7 @@ export const About: React.FC = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

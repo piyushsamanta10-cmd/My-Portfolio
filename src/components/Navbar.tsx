@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS, SITE_CONFIG } from '../data/portfolioData';
 
@@ -9,12 +8,21 @@ export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    let raf = 0;
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const nextScrolled = window.scrollY > 24;
+        setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      });
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -45,12 +53,13 @@ export const Navbar: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [mobileOpen]);
 
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
@@ -65,10 +74,11 @@ export const Navbar: React.FC = () => {
     <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
       <nav
         aria-label="Primary Navigation"
-        className={`pointer-events-auto mx-auto max-w-5xl rounded-2xl transition-all duration-300 ${scrolled
-            ? 'bg-[#070B09]/80 backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_-14px_rgba(0,0,0,0.8),0_4px_24px_-12px_rgba(16,185,129,0.22)]'
-            : 'bg-white/[0.04] backdrop-blur-lg border border-white/[0.08] shadow-[0_8px_32px_-12px_rgba(0,0,0,0.5)]'
-          }`}
+        className={`pointer-events-auto mx-auto max-w-5xl rounded-2xl transition-all duration-300 ${
+          scrolled
+            ? 'bg-[#070B09]/85 backdrop-blur-md md:backdrop-blur-xl border border-white/10 shadow-[0_12px_40px_-14px_rgba(0,0,0,0.8),0_4px_24px_-12px_rgba(16,185,129,0.22)]'
+            : 'bg-white/[0.04] backdrop-blur-md md:backdrop-blur-lg border border-white/[0.08] shadow-[0_8px_32px_-12px_rgba(0,0,0,0.5)]'
+        }`}
       >
         <div className="flex items-center justify-between px-4 sm:px-5 h-14 sm:h-16">
           {/* Logo */}
@@ -102,16 +112,12 @@ export const Navbar: React.FC = () => {
                       e.preventDefault();
                       handleNavClick(item.id);
                     }}
-                    className={`focus-ring relative px-3.5 py-2 rounded-xl text-sm font-medium transition-colors duration-200 ${isActive ? 'text-[#F0FDF4]' : 'text-[#94A39A] hover:text-[#F0FDF4]'
-                      }`}
+                    className={`focus-ring relative px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 border ${
+                      isActive
+                        ? 'text-[#F0FDF4] bg-[#10B981]/15 border-[#10B981]/30 shadow-[0_0_20px_-6px_rgba(16,185,129,0.45)]'
+                        : 'text-[#94A39A] hover:text-[#F0FDF4] border-transparent'
+                    }`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-active-pill"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30 shadow-[0_0_20px_-6px_rgba(16,185,129,0.45)]"
-                      />
-                    )}
                     <span className="relative z-10">{item.label}</span>
                   </a>
                 </li>
@@ -133,44 +139,39 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Mobile Menu */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              id="mobile-nav-menu"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="md:hidden overflow-hidden border-t border-white/10"
-            >
-              <ul className="px-3 py-3 space-y-1">
-                {NAV_ITEMS.map((item) => {
-                  const isActive = activeSection === item.id;
-                  return (
-                    <li key={item.id}>
-                      <a
-                        href={`#${item.id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleNavClick(item.id);
-                        }}
-                        className={`focus-ring flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${isActive
-                            ? 'bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/30'
-                            : 'text-[#94A39A] hover:text-[#F0FDF4] hover:bg-white/[0.04]'
-                          }`}
-                      >
-                        <span>{item.label}</span>
-                        {isActive && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
-                        )}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {mobileOpen && (
+          <div
+            id="mobile-nav-menu"
+            className="md:hidden overflow-hidden border-t border-white/10"
+          >
+            <ul className="px-3 py-3 space-y-1">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(item.id);
+                      }}
+                      className={`focus-ring flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/30'
+                          : 'text-[#94A39A] hover:text-[#F0FDF4] hover:bg-white/[0.04]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </nav>
     </header>
   );

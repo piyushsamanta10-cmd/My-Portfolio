@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronDown, Layers } from 'lucide-react';
 import { SKILL_CATEGORIES, SkillCategory } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
@@ -18,7 +18,7 @@ const CategoryBlock: React.FC<CategoryBlockProps> = ({
   prefersReducedMotion,
   animateImmediately = false,
 }) => (
-  <motion.div
+  <m.div
     initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
     {...(animateImmediately
       ? { animate: { opacity: 1, y: 0 } }
@@ -48,7 +48,7 @@ const CategoryBlock: React.FC<CategoryBlockProps> = ({
 
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
       {category.items.map((skill) => (
-        <motion.div
+        <m.div
           key={skill.id}
           whileHover={prefersReducedMotion ? undefined : { y: -4 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
@@ -80,10 +80,10 @@ const CategoryBlock: React.FC<CategoryBlockProps> = ({
               {skill.summary}
             </p>
           </div>
-        </motion.div>
+        </m.div>
       ))}
     </div>
-  </motion.div>
+  </m.div>
 );
 
 export const Skills: React.FC = () => {
@@ -100,7 +100,7 @@ export const Skills: React.FC = () => {
   };
 
   return (
-    <section id="skills" className="relative py-20 sm:py-24 scroll-mt-20">
+    <section id="skills" className="below-fold-section relative py-20 sm:py-24 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-9 sm:mb-10">
           <div className="[&>div]:mb-0">
@@ -145,7 +145,7 @@ export const Skills: React.FC = () => {
 
           <AnimatePresence initial={false}>
             {showAdditionalCategories && (
-              <motion.div
+              <m.div
                 id="additional-skill-categories"
                 initial={
                   prefersReducedMotion
@@ -177,7 +177,7 @@ export const Skills: React.FC = () => {
                     />
                   ))}
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

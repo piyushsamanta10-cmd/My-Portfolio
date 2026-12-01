@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight,
   Download,
@@ -65,7 +65,7 @@ export const CertificatePreviewModal: React.FC<CertificatePreviewModalProps> = (
   const modalContent = (
     <AnimatePresence>
       {certification && (
-        <motion.div
+        <m.div
           key={certification.id}
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -75,7 +75,7 @@ export const CertificatePreviewModal: React.FC<CertificatePreviewModalProps> = (
           className={`fixed inset-0 z-[80] bg-[#040705]/85 backdrop-blur-md flex items-center justify-center ${isExpanded ? 'p-1.5 sm:p-3' : 'p-3 sm:p-6'
             }`}
         >
-          <motion.div
+          <m.div
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
@@ -213,8 +213,8 @@ export const CertificatePreviewModal: React.FC<CertificatePreviewModalProps> = (
                 />
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -1,9 +1,19 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { CERTIFICATIONS_DATA, CertificationItem } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import { CertificateCard } from './CertificateCard';
-import { CertificatePreviewModal } from './CertificatePreviewModal';
-import { CertificatePdfModal } from './CertificatePdfModal';
+
+const CertificatePreviewModal = lazy(() =>
+  import('./CertificatePreviewModal').then((m) => ({
+    default: m.CertificatePreviewModal,
+  }))
+);
+
+const CertificatePdfModal = lazy(() =>
+  import('./CertificatePdfModal').then((m) => ({
+    default: m.CertificatePdfModal,
+  }))
+);
 
 export const Credentials: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(null);
@@ -14,7 +24,7 @@ export const Credentials: React.FC = () => {
     selectedCert?.assetType === 'pdf' ? selectedCert : null;
 
   return (
-    <section id="credentials" className="relative py-24 sm:py-32 scroll-mt-20">
+    <section id="credentials" className="below-fold-section relative py-24 sm:py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="CONTINUOUS LEARNING"
@@ -34,15 +44,23 @@ export const Credentials: React.FC = () => {
         </div>
       </div>
 
-      <CertificatePreviewModal
-        certification={selectedImageCert}
-        onClose={() => setSelectedCert(null)}
-      />
+      {selectedImageCert && (
+        <Suspense fallback={null}>
+          <CertificatePreviewModal
+            certification={selectedImageCert}
+            onClose={() => setSelectedCert(null)}
+          />
+        </Suspense>
+      )}
 
-      <CertificatePdfModal
-        certification={selectedPdfCert}
-        onClose={() => setSelectedCert(null)}
-      />
+      {selectedPdfCert && (
+        <Suspense fallback={null}>
+          <CertificatePdfModal
+            certification={selectedPdfCert}
+            onClose={() => setSelectedCert(null)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

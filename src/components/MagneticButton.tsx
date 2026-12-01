@@ -1,5 +1,4 @@
-import React, { useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -27,19 +26,49 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   type = 'button',
 }) => {
   const ref = useRef<HTMLElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const rectRef = useRef<DOMRect | null>(null);
+  const rafRef = useRef<number>(0);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handleMouseEnter = () => {
+    if (!ref.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    rectRef.current = ref.current.getBoundingClientRect();
+  };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (prefersReducedMotion || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const relX = e.clientX - (rect.left + rect.width / 2);
-    const relY = e.clientY - (rect.top + rect.height / 2);
-    setOffset({ x: relX * 0.16, y: relY * 0.18 });
+    const el = ref.current;
+    const rect = rectRef.current;
+    if (!el || !rect) return;
+
+    const relX = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+    const relY = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      el.style.transition =
+        'background-color 250ms ease, box-shadow 250ms ease, border-color 250ms ease';
+      el.style.transform = `translate3d(${relX.toFixed(1)}px, ${relY.toFixed(1)}px, 0)`;
+    });
   };
 
   const handleMouseLeave = () => {
-    setOffset({ x: 0, y: 0 });
+    rectRef.current = null;
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
+    if (ref.current) {
+      ref.current.style.transition =
+        'transform 380ms cubic-bezier(0.22, 1, 0.36, 1), background-color 250ms ease, box-shadow 250ms ease, border-color 250ms ease';
+      ref.current.style.transform = 'translate3d(0, 0, 0)';
+    }
   };
 
   const baseStyles =
@@ -56,14 +85,6 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       'bg-transparent text-[#94A39A] hover:text-[#F0FDF4] hover:bg-white/[0.05] border border-transparent hover:border-white/10',
   }[variant];
 
-  const style: React.CSSProperties = {
-    transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-    transition:
-      offset.x === 0 && offset.y === 0
-        ? 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1), background-color 250ms ease, box-shadow 250ms ease, border-color 250ms ease'
-        : 'background-color 250ms ease, box-shadow 250ms ease, border-color 250ms ease',
-  };
-
   if (href) {
     return (
       <a
@@ -75,9 +96,9 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
         target={target}
         rel={rel}
         aria-label={ariaLabel}
+        onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={style}
         className={`${baseStyles} ${variantStyles} ${className}`}
       >
         {children}
@@ -93,9 +114,9 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       type={type}
       onClick={onClick}
       aria-label={ariaLabel}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={style}
       className={`${baseStyles} ${variantStyles} ${className}`}
     >
       {children}

@@ -56,8 +56,8 @@
     background: linear-gradient(145deg,
         rgba(255, 255, 255, 0.06) 0%,
         rgba(255, 255, 255, 0.03) 100%);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow:
       0 16px 40px -16px rgba(0, 0, 0, 0.72),
@@ -67,8 +67,8 @@
 
   .glass-card {
     background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow:
       0 12px 32px -12px rgba(0, 0, 0, 0.65),
@@ -79,6 +79,18 @@
       background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
       transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (min-width: 768px) {
+    .glass-panel {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .glass-card {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
   }
 
   .glass-card:hover {
@@ -100,6 +112,44 @@
   .focus-ring {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070B09];
   }
+
+  .below-fold-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
+}
+
+@keyframes emerald-float-up {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 56px);
+  }
+  50% {
+    transform: translate3d(0, -8px, 56px);
+  }
+}
+
+@keyframes emerald-float-down {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 42px);
+  }
+  50% {
+    transform: translate3d(0, 7px, 42px);
+  }
+}
+
+.animate-float-up {
+  animation: emerald-float-up 6.4s ease-in-out infinite;
+}
+
+.animate-float-down {
+  animation: emerald-float-down 7.2s ease-in-out infinite;
+}
+
+.animation-paused .animate-float-up,
+.animation-paused .animate-float-down {
+  animation-play-state: paused;
 }
 
 /* Custom subtle scrollbar */

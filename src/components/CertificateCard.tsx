@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -48,8 +48,13 @@ export const CertificateCard: React.FC<CertificateCardProps> = ({
       ? `${certification.thumbnailUrl}?retry=${retryCount}`
       : certification.thumbnailUrl;
 
+  const thumbnailWebpSrc =
+    certification.thumbnailWebpUrl && retryCount > 0
+      ? `${certification.thumbnailWebpUrl}?retry=${retryCount}`
+      : certification.thumbnailWebpUrl;
+
   return (
-    <motion.div
+    <m.div
       initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -135,16 +140,22 @@ export const CertificateCard: React.FC<CertificateCardProps> = ({
                 aria-label={`Preview ${certification.title}`}
                 className="focus-ring relative block w-full aspect-[7/5] overflow-hidden rounded-2xl border border-white/10 group-hover:border-[#10B981]/45 bg-[#070B09]/85 transition-colors duration-300 text-left cursor-pointer"
               >
-                <img
-                  src={thumbnailSrc}
-                  alt={certification.imageAlt}
-                  width={certification.thumbnailWidth}
-                  height={certification.thumbnailHeight}
-                  loading="lazy"
-                  onLoad={() => setImageLoaded(true)}
-                  onError={() => setImageError(true)}
-                  className="w-full h-full object-contain p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                />
+                <picture className="block w-full h-full">
+                  {thumbnailWebpSrc && (
+                    <source type="image/webp" srcSet={thumbnailWebpSrc} />
+                  )}
+                  <img
+                    src={thumbnailSrc}
+                    alt={certification.imageAlt}
+                    width={certification.thumbnailWidth}
+                    height={certification.thumbnailHeight}
+                    loading="lazy"
+                    decoding="async"
+                    onLoad={() => setImageLoaded(true)}
+                    onError={() => setImageError(true)}
+                    className="w-full h-full object-contain p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+                </picture>
 
                 {/* Subtle bottom gradient + hover overlay */}
                 <div
@@ -223,6 +234,6 @@ export const CertificateCard: React.FC<CertificateCardProps> = ({
           </a>
         </div>
       </article>
-    </motion.div>
+    </m.div>
   );
 };

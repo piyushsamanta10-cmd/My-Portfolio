@@ -32,6 +32,9 @@ export interface ProjectItem {
   githubUrl: string;
   liveUrl?: string;
   screenshotUrl?: string;
+  screenshotWebpUrl?: string;
+  screenshotWidth?: number;
+  screenshotHeight?: number;
   screenshotAlt?: string;
   screenshotFit?: 'cover' | 'contain';
   placeholderCategories?: string[];
@@ -48,6 +51,7 @@ export interface CertificationItem {
   assetType: 'image' | 'pdf';
   assetUrl: string;
   thumbnailUrl: string;
+  thumbnailWebpUrl?: string;
   thumbnailWidth: number;
   thumbnailHeight: number;
   imageAlt: string;
@@ -199,6 +203,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
     techStack: ['Python', 'MySQL', 'mysql.connector'],
     githubUrl: 'https://github.com/piyushsamanta10-cmd/FLight-Management-System',
     screenshotUrl: '/projects/flight-management-system.png',
+    screenshotWebpUrl: '/projects/flight-management-system.webp',
+    screenshotWidth: 1672,
+    screenshotHeight: 941,
     screenshotAlt:
       'Flight Management System terminal execution showing Python CLI and MySQL database output',
   },
@@ -217,6 +224,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
     techStack: ['HTML'],
     githubUrl: 'https://github.com/piyushsamanta10-cmd/Mini-Project-1',
     screenshotUrl: '/projects/mini-project-1.png',
+    screenshotWebpUrl: '/projects/mini-project-1.webp',
+    screenshotWidth: 801,
+    screenshotHeight: 946,
     screenshotAlt: 'Mini Project 1 — DF YouTube static HTML homepage showing Music, Cars, News, and Coding categories',
     screenshotFit: 'contain',
   },
@@ -244,6 +254,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/piyushsamanta10-cmd/data-bridge',
     screenshotUrl: '/projects/data-bridge.png',
+    screenshotWebpUrl: '/projects/data-bridge.webp',
+    screenshotWidth: 1918,
+    screenshotHeight: 996,
     screenshotAlt: 'Data Bridge interface showing CSV and Excel file ingestion',
   },
   {
@@ -261,6 +274,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
     techStack: ['Next.js 14', 'React 18', 'CSS'],
     githubUrl: 'https://github.com/piyushsamanta10-cmd/Serve-Smart',
     screenshotUrl: '/projects/serve-smart.png',
+    screenshotWebpUrl: '/projects/serve-smart.webp',
+    screenshotWidth: 1918,
+    screenshotHeight: 967,
     screenshotAlt: 'ServeSmart dashboard showing role-based campus service demo accounts',
   },
 ];
@@ -292,6 +308,7 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     assetType: 'pdf',
     assetUrl: '/certificates/ignithon-2.0-certificate.pdf',
     thumbnailUrl: '/certificates/ignithon-2.0-preview.png',
+    thumbnailWebpUrl: '/certificates/ignithon-2.0-preview.webp',
     thumbnailWidth: 2339,
     thumbnailHeight: 1653,
     imageAlt:
@@ -311,6 +328,7 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     assetType: 'image',
     assetUrl: '/certificates/deloitte-cyber-job-simulation.jpg',
     thumbnailUrl: '/certificates/deloitte-cyber-job-simulation.jpg',
+    thumbnailWebpUrl: '/certificates/deloitte-cyber-job-simulation.webp',
     thumbnailWidth: 1028,
     thumbnailHeight: 742,
     imageAlt:
@@ -329,6 +347,7 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     assetType: 'image',
     assetUrl: '/certificates/introduction-to-generative-ai-studio.jpg',
     thumbnailUrl: '/certificates/introduction-to-generative-ai-studio.jpg',
+    thumbnailWebpUrl: '/certificates/introduction-to-generative-ai-studio.webp',
     thumbnailWidth: 1286,
     thumbnailHeight: 909,
     imageAlt:
@@ -345,6 +364,7 @@ export const CERTIFICATIONS_DATA: CertificationItem[] = [
     assetType: 'image',
     assetUrl: '/certificates/ai-skills-passport.jpg',
     thumbnailUrl: '/certificates/ai-skills-passport.jpg',
+    thumbnailWebpUrl: '/certificates/ai-skills-passport.webp',
     thumbnailWidth: 1286,
     thumbnailHeight: 909,
     imageAlt:

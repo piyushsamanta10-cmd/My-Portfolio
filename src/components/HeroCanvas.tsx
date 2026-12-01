@@ -1,6 +1,18 @@
 import React, { useEffect, useRef } from 'react';
-import * as THREE from 'three';
 
+interface Particle {
+  x: number;
+  y: number;
+  z: number;
+  color: string;
+  size: number;
+}
+
+/**
+ * Lightweight Canvas 2D perspective particle field replacing Three.js.
+ * Pauses automatically when off-screen or when the browser tab is hidden,
+ * and respects prefers-reduced-motion.
+ */
 export const HeroCanvas: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -10,116 +22,180 @@ export const HeroCanvas: React.FC = () => {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth < 768;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-    let animationFrameId = 0;
-    let renderer: THREE.WebGLRenderer | null = null;
+    const canvas = document.createElement('canvas');
+    canvas.style.display = 'block';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
 
-    try {
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(
-        55,
-        container.clientWidth / Math.max(container.clientHeight, 1),
-        0.1,
-        100
-      );
-      camera.position.z = 8;
+    container.appendChild(canvas);
 
-      renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: false,
-        powerPreference: 'low-power',
+    const particleCount = isMobile ? 55 : 130;
+    const particles: Particle[] = [];
+    for (let i = 0; i < particleCount; i++) {
+      const mix = Math.random();
+      const r = Math.round(16 + (52 - 16) * mix);
+      const g = Math.round(185 + (211 - 185) * mix);
+      const b = Math.round(129 + (153 - 129) * mix);
+      particles.push({
+        x: (Math.random() - 0.5) * 16,
+        y: (Math.random() - 0.5) * 10,
+        z: (Math.random() - 0.5) * 6,
+        color: `rgba(${r}, ${g}, ${b}, 0.55)`,
+        size: isMobile ? 1.5 + mix * 0.8 : 1.7 + mix * 1.1,
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-      renderer.setSize(container.clientWidth, container.clientHeight);
-      container.appendChild(renderer.domElement);
+    }
 
-      const particleCount = isMobile ? 65 : 140;
-      const positions = new Float32Array(particleCount * 3);
-      const colors = new Float32Array(particleCount * 3);
+    let width = container.clientWidth || window.innerWidth;
+    let height = Math.max(container.clientHeight || window.innerHeight, 1);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
-      const emeraldPrimary = new THREE.Color('#10B981');
-      const emeraldBright = new THREE.Color('#34D399');
+    const applySize = (nextW: number, nextH: number) => {
+      width = nextW;
+      height = Math.max(nextH, 1);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    applySize(width, height);
 
-      for (let i = 0; i < particleCount; i++) {
-        const i3 = i * 3;
-        positions[i3] = (Math.random() - 0.5) * 16;
-        positions[i3 + 1] = (Math.random() - 0.5) * 10;
-        positions[i3 + 2] = (Math.random() - 0.5) * 6;
+    const target = { x: 0, y: 0 };
+    const handlePointerMove = (e: PointerEvent) => {
+      if (reducedMotion || isCoarsePointer) return;
+      target.x = (e.clientX / window.innerWidth - 0.5) * 0.45;
+      target.y = (e.clientY / window.innerHeight - 0.5) * 0.35;
+    };
 
-        const mix = Math.random();
-        const color = emeraldPrimary.clone().lerp(emeraldBright, mix);
-        colors[i3] = color.r;
-        colors[i3 + 1] = color.g;
-        colors[i3 + 2] = color.b;
+    if (!isCoarsePointer && !reducedMotion) {
+      window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    }
+
+    let resizeRaf = 0;
+    const handleResize = () => {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        if (!container) return;
+        applySize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
+        if (reducedMotion) drawFrame(0);
+      });
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    let isInView = true;
+    let isTabVisible = document.visibilityState === 'visible';
+    let animationFrameId = 0;
+    let startTime = performance.now();
+
+    const drawFrame = (elapsedSec: number) => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'lighter';
+
+      const rotY = reducedMotion ? 0 : elapsedSec * 0.025 + target.x * 0.25;
+      const rotX = reducedMotion ? 0 : Math.sin(elapsedSec * 0.05) * 0.04 - target.y * 0.2;
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+
+      const fovScale = height * 0.95;
+      const halfW = width * 0.5;
+      const halfH = height * 0.5;
+      const camZ = 8;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.z * cosY + p.x * sinY;
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + p.y * sinX;
+
+        const depth = camZ - z2;
+        if (depth <= 0.5) continue;
+
+        const proj = fovScale / depth;
+        const sx = halfW + x1 * proj;
+        const sy = halfH - y2 * proj;
+        if (sx < -4 || sx > width + 4 || sy < -4 || sy > height + 4) continue;
+
+        const radius = p.size * (camZ / depth) * 0.7;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(sx - radius, sy - radius, radius * 2, radius * 2);
       }
 
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      ctx.globalCompositeOperation = 'source-over';
+    };
 
-      const material = new THREE.PointsMaterial({
-        size: isMobile ? 0.045 : 0.055,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.52,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      });
+    const tick = (now: number) => {
+      if (!isInView || !isTabVisible || reducedMotion) {
+        animationFrameId = 0;
+        return;
+      }
+      drawFrame((now - startTime) * 0.001);
+      animationFrameId = requestAnimationFrame(tick);
+    };
 
-      const particles = new THREE.Points(geometry, material);
-      scene.add(particles);
+    const startLoop = () => {
+      if (reducedMotion) {
+        drawFrame(0);
+        return;
+      }
+      if (!animationFrameId && isInView && isTabVisible) {
+        animationFrameId = requestAnimationFrame(tick);
+      }
+    };
 
-      const target = { x: 0, y: 0 };
-      const handlePointerMove = (e: PointerEvent) => {
-        if (reducedMotion) return;
-        target.x = (e.clientX / window.innerWidth - 0.5) * 0.45;
-        target.y = (e.clientY / window.innerHeight - 0.5) * 0.35;
-      };
-
-      window.addEventListener('pointermove', handlePointerMove, { passive: true });
-
-      const handleResize = () => {
-        if (!container || !renderer) return;
-        const w = container.clientWidth;
-        const h = Math.max(container.clientHeight, 1);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-      };
-
-      window.addEventListener('resize', handleResize);
-
-      const clock = new THREE.Clock();
-
-      const renderScene = () => {
-        const elapsed = clock.getElapsedTime();
-        if (!reducedMotion) {
-          particles.rotation.y = elapsed * 0.025 + target.x * 0.25;
-          particles.rotation.x = Math.sin(elapsed * 0.05) * 0.04 - target.y * 0.2;
-        }
-        renderer?.render(scene, camera);
-        if (!reducedMotion) {
-          animationFrameId = requestAnimationFrame(renderScene);
-        }
-      };
-
-      renderScene();
-
-      return () => {
+    const stopLoop = () => {
+      if (animationFrameId) {
         cancelAnimationFrame(animationFrameId);
-        window.removeEventListener('pointermove', handlePointerMove);
-        window.removeEventListener('resize', handleResize);
-        geometry.dispose();
-        material.dispose();
-        renderer?.dispose();
-        if (renderer?.domElement && renderer.domElement.parentNode === container) {
-          container.removeChild(renderer.domElement);
+        animationFrameId = 0;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInView = Boolean(entry?.isIntersecting);
+        if (isInView) {
+          startLoop();
+        } else {
+          stopLoop();
         }
-      };
-    } catch {
-      // Fallback gracefully if WebGL is unavailable
-      return undefined;
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(container);
+
+    const handleVisibilityChange = () => {
+      isTabVisible = document.visibilityState === 'visible';
+      if (isTabVisible) {
+        startTime = performance.now();
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    // Draw first static frame cleanly, then start rAF loop
+    drawFrame(0);
+    if (!reducedMotion) {
+      animationFrameId = requestAnimationFrame(tick);
     }
+
+    return () => {
+      stopLoop();
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('resize', handleResize);
+      if (canvas.parentNode === container) {
+        container.removeChild(canvas);
+      }
+    };
   }, []);
 
   return (

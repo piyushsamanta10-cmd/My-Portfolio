@@ -7,8 +7,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three'],
-          motion: ['framer-motion', 'gsap'],
+          motion: ['framer-motion'],
           icons: ['lucide-react'],
         },
       },

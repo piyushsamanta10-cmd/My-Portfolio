@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
+import { m, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight,
   Code2,
@@ -20,22 +20,32 @@ const ProjectPreview: React.FC<ProjectPreviewProps> = ({ project }) => {
 
   return (
     <div
-      className={`relative aspect-[16/9] w-full overflow-hidden rounded-2xl border bg-[#070B09]/80 transition-colors duration-300 ${project.screenshotUrl
+      className={`relative aspect-[16/9] w-full overflow-hidden rounded-2xl border bg-[#070B09]/80 transition-colors duration-300 ${
+        project.screenshotUrl
           ? 'border-white/10 group-hover:border-[#10B981]/40'
           : 'border-dashed border-[#10B981]/25 group-hover:border-[#34D399]/50'
-        }`}
+      }`}
     >
       {project.screenshotUrl ? (
         <>
-          <img
-            src={project.screenshotUrl}
-            alt={project.screenshotAlt || `${project.title} screenshot`}
-            loading="lazy"
-            className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${project.screenshotFit === 'contain'
-                ? 'object-contain p-2'
-                : 'object-cover object-top'
+          <picture className="block w-full h-full">
+            {project.screenshotWebpUrl && (
+              <source type="image/webp" srcSet={project.screenshotWebpUrl} />
+            )}
+            <img
+              src={project.screenshotUrl}
+              alt={project.screenshotAlt || `${project.title} screenshot`}
+              width={project.screenshotWidth}
+              height={project.screenshotHeight}
+              loading="lazy"
+              decoding="async"
+              className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
+                project.screenshotFit === 'contain'
+                  ? 'object-contain p-2'
+                  : 'object-cover object-top'
               }`}
-          />
+            />
+          </picture>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070B09]/55 via-transparent to-transparent"
@@ -108,30 +118,60 @@ interface ProjectCardProps {
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const rafRef = useRef<number>(0);
   const prefersReducedMotion = useReducedMotion();
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 50 });
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handleMouseEnter = () => {
     if (prefersReducedMotion || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    rectRef.current = cardRef.current.getBoundingClientRect();
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const card = cardRef.current;
+    const rect = rectRef.current;
+    if (prefersReducedMotion || !card || !rect) return;
+
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
-    const tiltStrength = 5;
-    setTilt({
-      rotateX: (0.5 - y) * tiltStrength,
-      rotateY: (x - 0.5) * tiltStrength,
-      glareX: x * 100,
-      glareY: y * 100,
+    const rotateX = ((0.5 - y) * 5).toFixed(2);
+    const rotateY = ((x - 0.5) * 5).toFixed(2);
+    const glareX = (x * 100).toFixed(1);
+    const glareY = (y * 100).toFixed(1);
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      card.style.transition = 'transform 80ms linear';
+      card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      if (spotlightRef.current) {
+        spotlightRef.current.style.background = `radial-gradient(400px circle at ${glareX}% ${glareY}%, rgba(16, 185, 129, 0.14), transparent 65%)`;
+      }
     });
   };
 
   const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 50 });
+    rectRef.current = null;
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
+    if (cardRef.current) {
+      cardRef.current.style.transition = 'transform 400ms cubic-bezier(0.22, 1, 0.36, 1)';
+      cardRef.current.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    }
   };
 
   return (
-    <motion.div
+    <m.div
       initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -141,27 +181,19 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
     >
       <article
         ref={cardRef}
+        onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={
-          prefersReducedMotion
-            ? undefined
-            : {
-              transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-              transition:
-                tilt.rotateX === 0 && tilt.rotateY === 0
-                  ? 'transform 400ms cubic-bezier(0.22, 1, 0.36, 1)'
-                  : 'transform 80ms linear',
-            }
-        }
         className="glass-card h-full rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden group hover:-translate-y-1"
       >
         {/* Subtle cursor-following emerald spotlight */}
         <div
+          ref={spotlightRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           style={{
-            background: `radial-gradient(400px circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(16, 185, 129, 0.14), transparent 65%)`,
+            background:
+              'radial-gradient(400px circle at 50% 50%, rgba(16, 185, 129, 0.14), transparent 65%)',
           }}
         />
 
@@ -267,13 +299,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           )}
         </div>
       </article>
-    </motion.div>
+    </m.div>
   );
 };
 
 export const Projects: React.FC = () => {
   return (
-    <section id="projects" className="relative py-24 sm:py-32 scroll-mt-20">
+    <section id="projects" className="below-fold-section relative py-24 sm:py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="03 / Portfolio"
