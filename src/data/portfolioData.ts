@@ -67,7 +67,6 @@ export const SITE_CONFIG = {
   tagline: 'Building ideas into digital experiences.',
   heroIntro:
     'Computer Science & Engineering undergraduate exploring software architecture, problem-solving, and modern web & backend systems.',
-  statusIndicator: 'CSE Undergrad · Exploring & Building',
   email: 'piyushsamanta0@gmail.com',
   githubUrl: 'https://github.com/piyushsamanta10-cmd',
   linkedinUrl: 'https://www.linkedin.com/in/piyush-samanta-7aaa082bb/',

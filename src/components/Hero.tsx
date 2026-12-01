@@ -38,20 +38,7 @@ export const Hero: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Column: Immediately visible for zero LCP render delay */}
-          <div className="lg:col-span-6 text-left">
-            {/* Subtle Status Indicator */}
-            <div className="mb-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34D399] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]" />
-                </span>
-                <span className="font-mono text-xs text-[#94A39A]">
-                  {SITE_CONFIG.statusIndicator}
-                </span>
-              </div>
-            </div>
-
+          <div className="lg:col-span-6 min-w-0 text-left">
             {/* Name */}
             <h1 className="font-display text-4xl sm:text-6xl xl:text-[4.25rem] font-bold text-[#F0FDF4] leading-[1.04] tracking-tight">
               {SITE_CONFIG.name}
@@ -139,7 +126,7 @@ export const Hero: React.FC = () => {
           </div>
 
           {/* Right Column: Interactive 3D Developer Workspace */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 min-w-0">
             <DeveloperWorkspace3D />
           </div>
         </div>

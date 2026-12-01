@@ -27,7 +27,6 @@ export const Credentials: React.FC = () => {
     <section id="credentials" className="below-fold-section relative py-24 sm:py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="CONTINUOUS LEARNING"
           title="Certifications & Achievements"
           subtitle="Professional credentials, technical learning and milestones that reflect my commitment to continuous growth."
         />

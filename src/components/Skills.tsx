@@ -105,7 +105,6 @@ export const Skills: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-9 sm:mb-10">
           <div className="[&>div]:mb-0">
             <SectionHeader
-              eyebrow="02 / Technical Stack"
               title="Technologies I Work With"
               subtitle="Core languages, backend runtime, and databases I use as I build and refine software projects."
             />

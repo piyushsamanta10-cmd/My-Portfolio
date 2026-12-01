@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS, SITE_CONFIG } from '../data/portfolioData';
+import { NAV_ITEMS } from '../data/portfolioData';
 
 export const Navbar: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>('home');
@@ -88,15 +88,11 @@ export const Navbar: React.FC = () => {
               e.preventDefault();
               handleNavClick('home');
             }}
-            className="focus-ring rounded-lg px-2 py-1 flex items-center gap-2.5 group"
-            aria-label="PS. Emerald Nexus — Home"
+            className="focus-ring rounded-lg px-2 py-1 inline-flex items-center group"
+            aria-label="PS. — Home"
           >
             <span className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#F0FDF4]">
               PS<span className="text-[#10B981] group-hover:text-[#34D399] transition-colors">.</span>
-            </span>
-            <span className="hidden md:inline-block h-4 w-px bg-white/10" />
-            <span className="hidden md:inline-block font-mono text-[11px] tracking-widest uppercase text-[#94A39A] group-hover:text-[#F0FDF4] transition-colors">
-              {SITE_CONFIG.projectIdentity}
             </span>
           </a>
 

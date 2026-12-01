@@ -20,11 +20,10 @@ const ProjectPreview: React.FC<ProjectPreviewProps> = ({ project }) => {
 
   return (
     <div
-      className={`relative aspect-[16/9] w-full overflow-hidden rounded-2xl border bg-[#070B09]/80 transition-colors duration-300 ${
-        project.screenshotUrl
+      className={`relative aspect-[16/9] w-full overflow-hidden rounded-2xl border bg-[#070B09]/80 transition-colors duration-300 ${project.screenshotUrl
           ? 'border-white/10 group-hover:border-[#10B981]/40'
           : 'border-dashed border-[#10B981]/25 group-hover:border-[#34D399]/50'
-      }`}
+        }`}
     >
       {project.screenshotUrl ? (
         <>
@@ -39,11 +38,10 @@ const ProjectPreview: React.FC<ProjectPreviewProps> = ({ project }) => {
               height={project.screenshotHeight}
               loading="lazy"
               decoding="async"
-              className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
-                project.screenshotFit === 'contain'
+              className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${project.screenshotFit === 'contain'
                   ? 'object-contain p-2'
                   : 'object-cover object-top'
-              }`}
+                }`}
             />
           </picture>
           <div
@@ -308,7 +306,6 @@ export const Projects: React.FC = () => {
     <section id="projects" className="below-fold-section relative py-24 sm:py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="03 / Portfolio"
           title="Featured Projects"
           subtitle="Selected software projects across Python and MySQL CLI systems, static HTML, React and Node.js pipelines, and Next.js portals."
         />

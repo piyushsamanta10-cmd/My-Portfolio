@@ -9,7 +9,6 @@ export const Education: React.FC = () => {
     <section id="education" className="below-fold-section relative py-24 sm:py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="04 / Academic Path"
           title="Education"
           subtitle="Academic foundation in Computer Science and Engineering."
         />

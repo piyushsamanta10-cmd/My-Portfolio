@@ -32,7 +32,6 @@ export const About: React.FC = () => {
     <section id="about" className="below-fold-section relative py-24 sm:py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="01 / About"
           title={ABOUT_CONTENT.heading}
         />
 
@@ -51,7 +50,7 @@ export const About: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
             {/* Bio Narrative */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 min-w-0 space-y-5">
               {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
                 <p
                   key={index}
@@ -91,7 +90,7 @@ export const About: React.FC = () => {
             </div>
 
             {/* Subtle Decorative Developer Visual */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <div className="rounded-2xl bg-[#070B09]/75 border border-white/10 p-5 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                 <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-white/10">
                   <span className="font-mono text-xs text-[#34D399]">

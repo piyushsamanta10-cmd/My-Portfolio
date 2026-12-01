@@ -52,7 +52,6 @@ export const Contact: React.FC = () => {
     <section id="contact" className="below-fold-section relative py-24 sm:py-32 scroll-mt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="06 / Contact"
           title="Let's Build Something Together"
           subtitle="Open to connecting with fellow developers, learners, and collaborators. Reach out directly via email or social platforms."
         />
