@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 import { SITE_CONFIG } from '../data/portfolioData';
 import { HeroCanvas } from './HeroCanvas';
 import { DeveloperWorkspace3D } from './DeveloperWorkspace3D';
@@ -113,7 +113,7 @@ export const Hero: React.FC = () => {
             {/* CTA Buttons */}
             <motion.div
               variants={itemVariants}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              className="mt-8 flex flex-wrap items-center gap-3.5"
             >
               <MagneticButton
                 variant="primary"
@@ -121,6 +121,20 @@ export const Hero: React.FC = () => {
               >
                 <span>Explore My Work</span>
                 <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
+              </MagneticButton>
+
+              <MagneticButton
+                variant="emeraldGlass"
+                href={SITE_CONFIG.resumeUrl}
+                download={SITE_CONFIG.resumeFilename}
+                ariaLabel="Download Piyush Samanta Résumé PDF"
+                className="group"
+              >
+                <Download
+                  className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+                <span>Download Résumé</span>
               </MagneticButton>
 
               <MagneticButton

@@ -61,6 +61,8 @@ export const SITE_CONFIG = {
   email: 'piyushsamanta0@gmail.com',
   githubUrl: 'https://github.com/piyushsamanta10-cmd',
   linkedinUrl: 'https://www.linkedin.com/in/piyush-samanta-7aaa082bb/',
+  resumeUrl: '/resume/Piyush_Samanta_Resume.pdf',
+  resumeFilename: 'Piyush_Samanta_Resume.pdf',
 };
 
 export const NAV_ITEMS = [

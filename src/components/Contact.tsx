@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Github, Info, Linkedin, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Download, FileText, Github, Info, Linkedin, Mail, Send } from 'lucide-react';
 import { SITE_CONFIG } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import { MagneticButton } from './MagneticButton';
@@ -177,6 +177,31 @@ export const Contact: React.FC = () => {
                     <ArrowUpRight className="w-4 h-4 text-[#94A39A] group-hover:text-[#34D399]" />
                   </a>
                 </div>
+
+                <a
+                  href={SITE_CONFIG.resumeUrl}
+                  download={SITE_CONFIG.resumeFilename}
+                  aria-label="Download Piyush Samanta Résumé PDF"
+                  className="focus-ring glass-card rounded-2xl p-4 flex items-center justify-between border-[#10B981]/25 hover:border-[#10B981]/50 group"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center text-[#34D399] shrink-0 transition-transform duration-300 group-hover:scale-105">
+                      <FileText className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-mono text-[11px] uppercase tracking-wider text-[#94A39A]">
+                        Résumé · PDF
+                      </div>
+                      <div className="text-sm font-medium text-[#F0FDF4] truncate group-hover:text-[#34D399] transition-colors">
+                        Download Résumé
+                      </div>
+                    </div>
+                  </div>
+                  <Download
+                    className="w-4 h-4 text-[#34D399] shrink-0 transition-transform duration-300 group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
               </div>
             </div>
 

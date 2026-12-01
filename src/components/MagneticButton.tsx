@@ -4,8 +4,9 @@ import { useReducedMotion } from 'framer-motion';
 interface MagneticButtonProps {
   children: React.ReactNode;
   href?: string;
+  download?: string | boolean;
   onClick?: () => void;
-  variant?: 'primary' | 'secondary' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'emeraldGlass' | 'ghost';
   className?: string;
   target?: string;
   rel?: string;
@@ -16,6 +17,7 @@ interface MagneticButtonProps {
 export const MagneticButton: React.FC<MagneticButtonProps> = ({
   children,
   href,
+  download,
   onClick,
   variant = 'primary',
   className = '',
@@ -48,6 +50,8 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       'bg-[#10B981] text-[#070B09] font-semibold shadow-[0_8px_28px_-6px_rgba(16,185,129,0.5)] hover:bg-[#34D399] hover:shadow-[0_12px_34px_-6px_rgba(52,211,153,0.65)]',
     secondary:
       'glass-card text-[#F0FDF4] hover:text-[#34D399] border border-white/10 hover:border-[#10B981]/40',
+    emeraldGlass:
+      'bg-[#10B981]/15 backdrop-blur-md border border-[#10B981]/40 text-[#34D399] shadow-[0_8px_28px_-8px_rgba(16,185,129,0.35)] hover:bg-[#10B981]/25 hover:border-[#34D399]/70 hover:text-[#F0FDF4] hover:shadow-[0_12px_34px_-6px_rgba(52,211,153,0.5)]',
     ghost:
       'bg-transparent text-[#94A39A] hover:text-[#F0FDF4] hover:bg-white/[0.05] border border-transparent hover:border-white/10',
   }[variant];
@@ -67,6 +71,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
           ref.current = el;
         }}
         href={href}
+        download={download}
         target={target}
         rel={rel}
         aria-label={ariaLabel}
